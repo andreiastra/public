@@ -17,6 +17,7 @@ Run every script from the `iNaturalist/` directory (the parent of this one) with
 | [`generate_location_ratings.py`](#generate_location_ratingspy) | `reports/Location_ratings.md` |
 | [`nudibranch_ireland.py`](#nudibranch_irelandpy) | `reports/nudibranch_ireland.md` |
 | [`crabs_not_in_project.py`](#crabs_not_in_projectpy) | `reports/crabs_not_in_project.md` |
+| [`projects_to_join.py`](#projects_to_joinpy) | `reports/projects_to_join.md` (not part of `run_all.py`) |
 | [`site_observations.py`](#site_observationspy) | `reports/sites/<site_name>.md` |
 | [`species_classification.py`](#species_classificationpy) | `reports/species_classification.md` |
 | [`underwater_ireland.py`](#underwater_irelandpy) | `reports/underwater_ireland.md` |
@@ -77,6 +78,20 @@ Supporting files:
 - **How it works**: "Crab" means the project's own taxon rules (`CRABS_PROJECT_TAXON_IDS` in [`config.py`](config.py): Brachyura, Anomura, Macrophthalmidae, Ocypodoidea), so hermit crabs count. An observation is in the project when `CRABS_PROJECT_ID` is in its `project_ids`. Worldwide, not just Ireland.
 - **Output**: `reports/crabs_not_in_project.md`. When nothing is missing, the report says so.
 - **Warning**: `main()` returns a warning string when any crab is missing from the project, and `None` otherwise. [`run_all.py`](#run_allpy) repeats that warning in its closing summary (it doesn't change the exit code). Run on its own, the script prints the same warning.
+
+### `projects_to_join.py`
+- **Purpose**: Generates [`reports/projects_to_join.md`](../reports/projects_to_join.md), the iNaturalist collection projects you haven't joined, ranked by how many of your observations each would pick up.
+- **How it works**: Gets your joined projects (`/v1/projects?member_id=<numeric id>`; the login name doesn't work there). Searches `/v1/projects?type=collection` for each keyword in `KEYWORDS` (top 100 results each) and drops the joined ones and the projects with fewer than `MIN_MEMBERS` (2) members, since a project with one member is only its owner. Then counts your observations per candidate with `/v1/observations?project_id=<id>&user_id=<you>&per_page=0`, and for those that match, how many are in Ireland (same call plus `place_id`). Projects with a place rule go in "Recommended" (5+ Irish matches) or "Niche matches" (1–4), or under "Other places" when none of the matches is Irish (trip-only fits). Projects with **no place rule** go in a separate "Worldwide, no place rule" section. The **Area** column shows the place, or how many places the rule lists.
+- **Limits**: Only collection projects are checked (they collect observations by place and taxon rules, so joining changes none of your data). A relevant project with an unusual name that no keyword finds is missed; add a keyword to `KEYWORDS`. The counts show taxon fit only, not location: a project with no place rule collects its taxon worldwide whatever its title says (Mollusca of Puri-Konark, Odisha matches 81 of your records, Nudibranchs of Florida Gulf Coast 30), which is why those are kept out of the recommended tables. Nested projects overlap, and terrestrial or one-off projects can appear, so skim the list before joining.
+- **Cache**: `scripts/.cache/projects_to_join.json`, 7 days per project (`COUNTS_MAX_AGE_DAYS`), saved every 10 projects so a stopped run resumes. The first run makes one request per candidate (about 1,000, roughly 15 minutes). Later runs only count new candidates. Accepts `--refresh`.
+- **Not in `run_all.py`**: the first run is slow and the list changes rarely. Run it when you want fresh suggestions.
+- **Output**: `reports/projects_to_join.md`. Returns a warning string if some projects couldn't be counted.
+
+### `projects_to_join_canary_islands.py`
+- **Purpose**: One-off version of `projects_to_join.py` for the Canary Islands observations. Writes [`reports/projects_to_join_canary_islands.md`](../reports/projects_to_join_canary_islands.md).
+- **How it works**: Reuses the helpers of `projects_to_join.py`, with Canary Islands and Macaronesia keywords. Keeps only projects with 2+ members whose place rule includes the archipelago (or an area around it, such as Spain) or that have no place rule, and counts your observations in the Canary Islands (`CANARY_PLACE_ID`) for each. Nothing is cached; about 190 projects are counted, roughly 5 minutes.
+- **Not in `run_all.py`**: run it by hand with `../.venv/bin/python -u scripts/projects_to_join_canary_islands.py`.
+
 
 ### `site_observations.py`
 - **Purpose**: Lists all of the user's observations at any specific dive site (or all sites with `--all`), with a species summary and photo thumbnails linked to each observation.
