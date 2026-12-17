@@ -97,6 +97,7 @@ curl -s "$B/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7"
 - **How it works**: Calls `fetch_occurrences.refresh()` first, which keeps the occurrences in memory. The report scripts read them through `cached()` instead of calling GBIF again. A failing script doesn't stop the run; failures are listed at the end and the exit code is 1.
 - **Usage**: `../.venv/bin/python scripts/run_all.py`
 - **Standalone runs**: each script still works on its own. With nothing in memory it fetches from the API.
+- **Run reports**: after a full run, write up what changed in [`../reports/runs/`](../reports/runs). The procedure is in [`RUN_REPORT.md`](RUN_REPORT.md).
 
 ### `fetch_occurrences.py`
 - **Purpose**: Downloads all of the user's occurrences from the dataset and saves them as JSON.

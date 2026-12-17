@@ -154,7 +154,7 @@ def render(entries, table, notes):
 
     site_rows = [(s, n, f"{n} obs · {species_by_site[s]} species") for s, n in by_site.most_common(8)]
     ident_rows = [(u, n, str(n)) for u, n in identifiers]
-    growth_rows = [(m, total, f"+{new} → {total}") for m, new, total in rows]
+    growth_rows = [(m, new, f"+{new}") for m, new, _ in rows]
 
     notes_html = "".join(f"<p class='warn'>⚠️ {esc(n)}</p>" for n in notes)
     return f"""<!DOCTYPE html>
@@ -213,8 +213,8 @@ footer {{ margin: 36px 0 0; padding-top: 10px; border-top: 1px solid #e5e7eb; te
 {bars(site_rows, site_rows[0][1] if site_rows else 0)}
 
 <h2>Life list growth</h2>
-<p>New species recorded each month, with the running total.</p>
-{bars(growth_rows, rows[-1][2] if rows else 0)}
+<p>New species recorded each month.</p>
+{bars(growth_rows, max((new for _, new, _ in rows), default=0))}
 
 <h2>Who identifies your observations</h2>
 {bars(ident_rows, ident_rows[0][1] if ident_rows else 0)}

@@ -22,7 +22,6 @@
 | **European Seabass** (*Dicentrarchus labrax*) | Fish | 1 |
 | **Halichondria bowerbanki** | Sponge | 1 |
 | **Harbour Crab** (*Polybius depurator*) | Crab | 1 |
-| **Lemon Sole** (*Microstomus kitt*) | Fish | 1 |
 | **Mauve Stinger** (*Pelagia noctiluca*) | Jellyfish | 1 |
 | **Polybius** | Crab | 1 |
 | **Poor Cod** (*Trisopterus minutus*) | Fish | 1 |
@@ -31,6 +30,7 @@
 | **Sea Potato** (*Echinocardium cordatum*) | Echinoderm | 1 |
 | **Sea Stickleback** (*Spinachia spinachia*) | Fish | 1 |
 | **Striped Red Mullet** (*Mullus surmuletus*) | Fish | 1 |
+| **True Flounders** (*Pleuronectinae*) | Fish | 1 |
 | **Velvet Swimming Crab** (*Necora puber*) | Crab | 1 |
 | **White Sea-squirt** (*Phallusia mammillata*) | Sea Squirt | 1 |
 
@@ -50,7 +50,7 @@
 | [![Common Prawn](https://inaturalist-open-data.s3.amazonaws.com/photos/751524415/small.jpg)](https://www.inaturalist.org/observations/408801846 "Common Prawn") | 2026-10-16 | [Common Prawn](https://www.inaturalist.org/observations/408801846) (*Palaemon serratus*) | Shrimp |
 | [![Striped Red Mullet](https://inaturalist-open-data.s3.amazonaws.com/photos/751524411/small.jpg)](https://www.inaturalist.org/observations/408801845 "Striped Red Mullet") | 2026-10-16 | [Striped Red Mullet](https://www.inaturalist.org/observations/408801845) (*Mullus surmuletus*) | Fish |
 | [![Poor Cod](https://inaturalist-open-data.s3.amazonaws.com/photos/752330471/small.jpg)](https://www.inaturalist.org/observations/408801844 "Poor Cod") | 2026-10-16 | [Poor Cod](https://www.inaturalist.org/observations/408801844) (*Trisopterus minutus*) | Fish |
-| [![Lemon Sole](https://inaturalist-open-data.s3.amazonaws.com/photos/751524398/small.jpg)](https://www.inaturalist.org/observations/408801843 "Lemon Sole") | 2026-10-16 | [Lemon Sole](https://www.inaturalist.org/observations/408801843) (*Microstomus kitt*) | Fish |
+| [![True Flounders](https://inaturalist-open-data.s3.amazonaws.com/photos/751524398/small.jpg)](https://www.inaturalist.org/observations/408801843 "True Flounders") | 2026-10-16 | [True Flounders](https://www.inaturalist.org/observations/408801843) (*Pleuronectinae*) | Fish |
 | [![Sea Stickleback](https://inaturalist-open-data.s3.amazonaws.com/photos/751524384/small.jpg)](https://www.inaturalist.org/observations/408801840 "Sea Stickleback") | 2026-10-16 | [Sea Stickleback](https://www.inaturalist.org/observations/408801840) (*Spinachia spinachia*) | Fish |
 | [![Longspined Bullhead](https://inaturalist-open-data.s3.amazonaws.com/photos/751524379/small.jpg)](https://www.inaturalist.org/observations/408801838 "Longspined Bullhead") | 2026-10-16 | [Longspined Bullhead](https://www.inaturalist.org/observations/408801838) (*Taurulus bubalis*) | Fish |
 | [![Velvet Swimming Crab](https://inaturalist-open-data.s3.amazonaws.com/photos/751524385/small.jpg)](https://www.inaturalist.org/observations/408801835 "Velvet Swimming Crab") | 2026-10-16 | [Velvet Swimming Crab](https://www.inaturalist.org/observations/408801835) (*Necora puber*) | Crab |

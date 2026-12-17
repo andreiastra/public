@@ -50,8 +50,8 @@ cluster warning is raised.
 
 Most of the list is read from LAND_SITES.txt (one name per
 line, matched case-insensitively).  To silence a new non-dive place, add its
-name to that file.  Only the overseas keywords (the Egypt trip) are listed in
-this module.
+name to that file.  Only the overseas keywords (the Egypt and Tenerife trips)
+are listed in this module.
 
 ── Rules ─────────────────────────────────────────────────────────────────────
   - Full names are matched before aliases.
@@ -92,6 +92,12 @@ IGNORED_KEYWORDS = [
     "janub sina",      # "Janub Sina', EG"
     "saudi arabia",
     "sharm el sheikh",
+    # Tenerife / Canary Islands trip — not tracked in the West Cork site list.
+    # place_guess: "Colón, 38109 Radazul, Santa Cruz de Tenerife, Spain",
+    # "Islas Canarias, ES", "Avenida Maritima, Canarias, ES", or just "Spain"
+    "tenerife",
+    "canarias",
+    "spain",
 ] + load_other_locations()
 
 # Short fragments and townland aliases that the full names in

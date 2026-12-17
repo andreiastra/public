@@ -4,6 +4,6 @@
 
 Project: [Crabs of the World](https://www.inaturalist.org/projects/crabs-of-the-world). It accepts Brachyura, Anomura (so hermit crabs count), Macrophthalmidae and Ocypodoidea. Worldwide, not just Ireland.
 
-**0** of **35** crab observations are not in the project (**0** taxa). Newest first.
+**0** of **39** crab observations are not in the project (**0** taxa). Newest first.
 
 Nothing to add: every crab observation is already in the project.
