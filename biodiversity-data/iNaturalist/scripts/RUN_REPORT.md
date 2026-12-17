@@ -126,22 +126,61 @@ git diff --stat -- reports/sites
 git status --short reports/sites       # new files are untracked, so they don't show in git diff
 ```
 
-## 5. Write the report
+## 5. List the actions required from you
+
+Before writing, collect everything only you can do on iNaturalist. Run these on the final run, after the last fetch, because your own IDs clear items.
+
+**IDs to confirm.** Read the "IDs to confirm" section at the top of `reports/species_classification.md`. It lists observations where someone else's current ID is newer than yours and differs from it. Each row is an action: confirm it, or add a newer ID of your own.
+
+**Observations that lost Research Grade.** The IDs list doesn't show these, so compare the grades of the old and new `species_classification.md`:
+
+```bash
+../.venv/bin/python - <<'EOF'
+import re, subprocess
+def grades(txt):
+    return {m.group(1): g.group(1) for l in txt.splitlines()
+            if (m := re.search(r'observations/(\d+)', l)) and (g := re.search(r'\| (Research|Needs ID) \|$', l))}
+old = grades(subprocess.run(["git", "show", "HEAD:./reports/species_classification.md"], capture_output=True, text=True).stdout)
+new = grades(open("reports/species_classification.md").read())
+print("lost Research Grade:", [k for k in new if old.get(k) == "Research" and new[k] == "Needs ID"])
+EOF
+```
+
+**Conflicting IDs on Needs ID observations.** These need you to pick a side:
+
+```bash
+../.venv/bin/python - <<'EOF'
+import json
+for o in json.load(open("scripts/.cache/observations.json")):
+    if o["quality_grade"] != "needs_id": continue
+    taxa = {i["taxon"]["id"]: i["taxon"] for i in o["identifications"] if i.get("current") and i.get("taxon")}
+    names = {a["name"] for x, a in taxa.items() for y, b in taxa.items()
+             if x < y and x not in (b.get("ancestor_ids") or []) and y not in (a.get("ancestor_ids") or [])
+             for a in (a, b)}
+    if names: print(o["id"], o.get("place_guess"), sorted(names))
+EOF
+```
+
+Also include anything else that needs a decision: warnings in the report headers (for example an unmatched place that may need adding to `LAND_SITES.txt`), and uncommitted files. If you defer an item, keep it in the report and say who deferred it.
+
+## 6. Write the report
 
 Copy the latest file in [`../reports/runs/`](../reports/runs) to `YYYY-MM-DD.md` and replace the numbers. Keep this order:
 
-1. **The run**: command, result, observations downloaded, total time, a table of time per step, and anything that differed in how it ran.
-2. **Summary table**: one row per metric, with Before, After and Change.
-3. **The main result**: lead with the change the reader cares about most. For this project that is observations that became Research Grade, because they decide what the rarity reports rate.
-4. **Other new observations**: with the place, and whether it is in the underwater reports.
-5. **Identification changes**: a before and after table.
-6. **Per-report changes**: nudibranchs, the two rarity reports, `reports/sites/`.
-7. **To check**: uncommitted files, and anything inferred and not verified (say so, as the Crimora note in the 2026-11-13 report does).
+1. **Actions for you**: a table of observation, what to do and why, then the deferred items, the warnings that need no action, and the commit and push. This comes first so it can't be missed. Write "None" if there is nothing.
+2. **The run**: command, result, observations downloaded, total time, a table of time per step, and anything that differed in how it ran.
+3. **Summary table**: one row per metric, with Before, After and Change.
+4. **The main result**: lead with the change the reader cares about most. For this project that is observations that became Research Grade, because they decide what the rarity reports rate.
+5. **Other new observations**: with the place, and whether it is in the underwater reports.
+6. **Identification changes**: a before and after table.
+7. **Per-report changes**: nudibranchs, the two rarity reports, `reports/sites/`.
+8. **To check**: uncommitted files, and anything inferred and not verified (say so, as the Crimora note in the 2026-11-13 report does).
 
 Then add a row for the new file to the catalog in [`../reports/README.md`](../reports/README.md) only if the `runs/` row doesn't already cover it.
 
 ## Checks before you finish
 
-- The arithmetic adds up. For example, the change in Research Grade in `species_classification.md` should equal the underwater upgrades plus the new Research Grade observations from places outside the underwater reports.
+- The "Actions for you" table matches the "IDs to confirm" section of the final `species_classification.md`. If you confirmed IDs after a run, run again first, because the report is only as fresh as the last fetch.
+- The arithmetic adds up. For example, the change in Research Grade in `species_classification.md` should equal the underwater upgrades plus the new Research Grade observations from places outside the underwater reports, minus any observation that lost Research Grade.
 - The same-named rows in the Ireland and worldwide rarity reports are identical. They use the same observations.
 - Every number came from a command above, not from memory. State anything inferred as inferred.

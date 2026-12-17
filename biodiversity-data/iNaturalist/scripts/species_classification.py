@@ -8,6 +8,7 @@ Usage:
 import collections
 import os
 import time
+from datetime import datetime
 
 import requests
 
@@ -222,7 +223,72 @@ def species_type(obs):
     return iconic or "Other"
 
 
-def render(obs_list, notes):
+def taxon_label(taxon):
+    common, sci = taxon.get("preferred_common_name"), taxon.get("name") or ""
+    return f"**{common}**<br>*{sci}*" if common and common != sci else f"*{sci}*"
+
+
+def ids_to_confirm(obs_list):
+    """Observations where another user's current ID is newer than my latest current ID and differs from it.
+
+    Returns [(obs, my taxon, other taxon, relation, users, suggested_at)], one per observation and
+    suggested taxon, most urgent first.  Adding a newer ID of my own clears an observation."""
+    rank = {"Different taxon": 0, "Broader": 1, "More specific": 2}
+    found = []
+    for obs in obs_list:
+        current = [i for i in obs.get("identifications") or [] if i.get("current") and i.get("taxon")]
+        mine = [i for i in current if i["user"]["login"] == USER_ID]
+        if not mine:
+            continue
+        latest = max(mine, key=lambda i: datetime.fromisoformat(i["created_at"]))
+        newer = collections.defaultdict(list)
+        for i in current:
+            if (i["user"]["login"] != USER_ID and i["taxon"]["id"] != latest["taxon"]["id"]
+                    and datetime.fromisoformat(i["created_at"]) > datetime.fromisoformat(latest["created_at"])):
+                newer[i["taxon"]["id"]].append(i)
+        for ids in newer.values():
+            taxon, mine_taxon = ids[0]["taxon"], latest["taxon"]
+            if mine_taxon["id"] in (taxon.get("ancestor_ids") or []):
+                relation = "More specific"
+            elif taxon["id"] in (mine_taxon.get("ancestor_ids") or []):
+                relation = "Broader"
+            else:
+                relation = "Different taxon"
+            if any(i.get("disagreement") for i in ids):
+                relation += ", disagrees"
+            users = ", ".join(sorted({i["user"]["login"] for i in ids}))
+            found.append((obs, mine_taxon, taxon, relation, users,
+                          max(i["created_at"] for i in ids)[:10]))
+    found.sort(key=lambda f: f[5], reverse=True)
+    found.sort(key=lambda f: rank[f[3].split(",")[0]])
+    return found
+
+
+def ids_to_confirm_lines(obs_list):
+    found = ids_to_confirm(obs_list)
+    lines = [
+        "## IDs to confirm\n",
+        "Across all my observations, not only Ireland. "
+        "Observations where someone else's current ID is newer than my latest ID and differs from it. "
+        "Most urgent first: a different taxon, then a broader one, then a more specific one. "
+        "An observation drops off this list once I add a newer ID of my own. "
+        "Withdrawn IDs are ignored.\n",
+    ]
+    if not found:
+        return lines + ["None.\n"]
+    lines += [
+        f"**{len({o['id'] for o, *_ in found})}** observations, **{len(found)}** suggested IDs.\n",
+        "| Photo | My ID | Suggested ID | Type | By | Suggested | Grade |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for obs, mine, theirs, relation, users, when in found:
+        grade = "Research" if obs.get("quality_grade") == "research" else "Needs ID"
+        lines.append(f"| {photo_md(obs)} | {taxon_label(mine)} | {taxon_label(theirs)} | {relation} | "
+                     f"{users} | {when} | {grade} |")
+    return lines + [""]
+
+
+def render(obs_list, notes, all_obs=None):
     research = sum(1 for o in obs_list if o.get("quality_grade") == "research")
     dates    = {o.get("observed_on") for o in obs_list if o.get("observed_on")}
     species  = collections.Counter((names(o)[0], names(o)[1], species_type(o)) for o in obs_list)
@@ -238,6 +304,7 @@ def render(obs_list, notes):
         f"\n**{len(obs_list)}** observations · **{len(species)}** taxa · "
         f"**{len(dates)}** dates · **{research}** Research Grade, "
         f"**{len(obs_list) - research}** need ID\n",
+        *ids_to_confirm_lines(all_obs or obs_list),
         "## Summary by Organism Type\n",
         "| Organism Type | Observations | Distinct Taxa |",
         "|---|---:|---:|",
@@ -285,7 +352,7 @@ def main():
         return
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write(render(observations, notes))
+        f.write(render(observations, notes, cached()))
     print(f"Saved {len(observations)} observations → {os.path.normpath(OUTPUT_FILE)}")
 
 

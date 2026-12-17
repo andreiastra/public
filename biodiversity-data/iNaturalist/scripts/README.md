@@ -107,6 +107,7 @@ Supporting files:
 ### `species_classification.py`
 - **Purpose**: Generates [`reports/species_classification.md`](../reports/species_classification.md), a comprehensive breakdown of user observations in Ireland categorized into clean organism types (Bird, Fish, Crab, Nudibranch, Anemone, Sponge, Jellyfish, Flatworm, etc.) with a summary table, full species list, and individual sightings with thumbnails.
 - **How it works**: Fetches user observations in Ireland (`place_id=6718`), traverses taxonomic hierarchies and ancestry to classify each observation into human-friendly organism types, and produces a structured report.
+- **IDs to confirm**: The report starts with an "IDs to confirm" section, built from the `identifications` of all observations (not only Ireland). It lists observations where another user's current ID is newer than your latest current ID and a different taxon. Type is `Different taxon`, `Broader` or `More specific` than yours, with `, disagrees` added when the other ID is a disagreement. An observation leaves the list once you add a newer ID of your own. Withdrawn IDs are ignored.
 - **Shared helper**: Also exports `species_type(obs)`, which is imported directly by other scripts (such as `site_observations.py`) to classify live API observation objects. Other scripts do **not** read or depend on the generated `reports/species_classification.md` file from disk.
 - **Output**: `reports/species_classification.md`
 

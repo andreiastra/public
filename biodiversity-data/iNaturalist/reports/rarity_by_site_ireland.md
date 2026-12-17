@@ -13,7 +13,7 @@ Sites with the most Rare, Very rare and Unique species come first. A site that g
 |---|--:|--:|--:|--:|--:|--:|--:|---|
 | Lough Hyne | 22 | 0 | 5 | 10 | 4 | 3 | **15** | [Facelina dubia](https://www.inaturalist.org/taxa/564788) (2 observers) |
 | Kilcrohane Pier | 22 | 0 | 2 | 8 | 9 | 3 | **10** | [Crimora papillata](https://www.inaturalist.org/taxa/487159) (4 observers) |
-| Canty's Cove | 11 | 1 | 0 | 7 | 2 | 1 | **8** | [Botryllus renierii](https://www.inaturalist.org/taxa/800390) (1 observer) |
+| Canty's Cove | 12 | 1 | 0 | 8 | 2 | 1 | **9** | [Botryllus renierii](https://www.inaturalist.org/taxa/800390) (1 observer) |
 | Zetland Pier | 18 | 0 | 1 | 6 | 8 | 3 | **7** | [Striped Red Mullet](https://www.inaturalist.org/taxa/118619) (*Mullus surmuletus*) (4 observers) |
 | Audley Cove | 8 | 0 | 0 | 5 | 3 | 0 | **5** | [Sand Fan Worm](https://www.inaturalist.org/taxa/49533) (*Myxicola infundibulum*) (7 observers) |
 | Sandmount Bay Beach | 12 | 0 | 0 | 4 | 7 | 1 | **4** | [Painted Goby](https://www.inaturalist.org/taxa/342287) (*Pomatoschistus pictus*) (7 observers) |
