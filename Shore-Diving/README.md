@@ -1,6 +1,6 @@
 # Shore diving in West Cork
 
-Notes for exploring shore dives from piers, slips and beaches in West Cork. Pier locations come from the [eOceanic Cork harbours guide](https://eoceanic.com/sailing/harbours/europe/ireland/cork/).
+The main result of this research is the list of Cork shore dive sites in [`cork_shore_diving_guide_site_directory.md`](cork_shore_diving_guide_site_directory.md).
 
 ## Contents
 
@@ -9,6 +9,8 @@ Notes for exploring shore dives from piers, slips and beaches in West Cork. Pier
 | [`Google-Maps/`](Google-Maps/README.md) | Saved Google Maps shore diving list export ([`Cork_Shore_Diving.csv`](Google-Maps/Cork_Shore_Diving.csv)) |
 | [`Diving-Ireland/`](Diving-Ireland/README.md) | Diving Ireland (CFT) dive sites, primary launch slips, and 250+ alternative slipways with safety plans and charts |
 | [`eOceanic/`](eOceanic/README.md) | Data for all 91 eOceanic Cork locations (JSON and CSV) and the scripts that fetch and extract them. For cross-referencing with the [`Google-Maps/`](Google-Maps/Cork_Shore_Diving.csv) list |
+| [`consolidated_shore_diving_coastal_directory.md`](consolidated_shore_diving_coastal_directory.md) | The shore dive sites with coordinates, nearest eOceanic haven, CFT launch infrastructure and dive notes, in one table |
+| [`cork_shore_diving_guide_site_directory.md`](cork_shore_diving_guide_site_directory.md) | The same shore dive sites, one entry per site |
 
 ## Zones
 
